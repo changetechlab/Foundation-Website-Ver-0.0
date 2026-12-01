@@ -8,6 +8,8 @@ const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const location = useLocation();
     const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+    const isActiveRoute = (path) =>
+        path === '/' ? location.pathname === '/' : location.pathname === path || location.pathname.startsWith(`${path}/`);
 
     return (
         <nav className="bg-white shadow-sm sticky top-0 z-50">
@@ -30,7 +32,7 @@ const Header = () => {
                                 key={link.name}
                                 to={link.path}
                                 className={`text-sm font-medium transition-colors duration-200 ${
-                                    location.pathname === link.path
+                                    isActiveRoute(link.path)
                                         ? 'text-primary-600 font-semibold'
                                         : 'text-gray-500 hover:text-primary-600'
                                 }`}
@@ -73,7 +75,7 @@ const Header = () => {
                                 key={link.name}
                                 to={link.path}
                                 className={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${
-                                    location.pathname === link.path
+                                    isActiveRoute(link.path)
                                         ? 'text-primary-600 bg-primary-50 font-semibold'
                                         : 'text-gray-500 hover:text-primary-600 hover:bg-gray-50'
                                 }`}

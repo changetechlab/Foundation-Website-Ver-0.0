@@ -88,9 +88,10 @@ const Footer = () => {
                                     <ul className="space-y-3">
                                         <li><Link to="/about" className="text-gray-300 hover:text-white hover:translate-x-1 transition-all inline-block">Who We Are</Link></li>
                                         <li><Link to="/portfolio" className="text-gray-300 hover:text-white hover:translate-x-1 transition-all inline-block">Our Programs</Link></li>
-                                        <li><Link to="/legal" className="text-gray-300 hover:text-white hover:translate-x-1 transition-all inline-block">Legal & Governance</Link></li>
+                                        <li><Link to="/publications" className="text-gray-300 hover:text-white hover:translate-x-1 transition-all inline-block">Publications</Link></li>
+                                        <li><Link to="/legal" className="text-gray-300 hover:text-white hover:translate-x-1 transition-all inline-block">Legal &amp; Governance</Link></li>
                                         <li><Link to="/contact" className="text-gray-300 hover:text-white hover:translate-x-1 transition-all inline-block">Contact Us</Link></li>
-                                        <li><Link to="/donate" className="text-primary-400 hover:text-primary-300 hover:translate-x-1 transition-all inline-flex items-center font-medium">Donate & Support →</Link></li>
+                                        <li><Link to="/donate" className="text-primary-400 hover:text-primary-300 hover:translate-x-1 transition-all inline-flex items-center font-medium">Donate &amp; Support →</Link></li>
                                     </ul>
                                 </div>
 

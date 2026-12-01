@@ -4,6 +4,9 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import About from './pages/About';
 import Portfolio from './pages/Portfolio';
+import Publications from './pages/Publications';
+import CollectionDetail from './pages/CollectionDetail';
+import BookDetail from './pages/BookDetail';
 import Legal from './pages/Legal';
 import Contact from './pages/Contact';
 import Donate from './pages/Donate';
@@ -17,6 +20,9 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/publications" element={<Publications />} />
+          <Route path="/publications/:collectionId" element={<CollectionDetail />} />
+          <Route path="/publications/:collectionId/:bookId" element={<BookDetail />} />
           <Route path="/legal" element={<Legal />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/donate" element={<Donate />} />

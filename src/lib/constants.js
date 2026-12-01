@@ -43,6 +43,7 @@ export const navigationLinks = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
     { name: "Portfolio", path: "/portfolio" },
+    { name: "Publications", path: "/publications" },
     { name: "Legal", path: "/legal" },
     { name: "Contact", path: "/contact" },
     { name: "Donate", path: "/donate" }
