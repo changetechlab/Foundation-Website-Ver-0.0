@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { GoogleGenAI, Modality } from "@google/genai";
 
 // Audio Decoding Utilities (PCM Raw Data)
 function decodeBase64(base64) {
@@ -26,8 +25,8 @@ async function decodeAudioData(data, ctx, sampleRate, numChannels) {
     return buffer;
 }
 
-const ChatBot = () => {
-    const [isOpen, setIsOpen] = useState(false);
+const ChatBot = ({ initialOpen = false }) => {
+    const [isOpen, setIsOpen] = useState(initialOpen);
     const [language, setLanguage] = useState(() => {
         const saved = localStorage.getItem('chatbot_lang');
         return saved || null;
@@ -125,6 +124,7 @@ const ChatBot = () => {
             if (!apiKey) {
                 throw new Error("API Key not found");
             }
+            const { GoogleGenAI, Modality } = await import("@google/genai");
             const ai = new GoogleGenAI({ apiKey });
             const response = await ai.models.generateContent({
                 model: "gemini-2.0-flash-exp",
@@ -185,6 +185,7 @@ const ChatBot = () => {
             if (!apiKey) {
                 const fallbackMsg = language === 'hi' ? "Namaste 🙏 CHANGE Sahayak automated AI jald sakriya hoga. Sahayata ke liye hamari team se thechangeuttarakhand@gmail.com ya +91-9690720525 par seedhe sampark karein." : "Namaste 🙏 Automated AI assistant is undergoing scheduled setup. For inquiries, please contact our team at thechangeuttarakhand@gmail.com or +91-9690720525."; setMessages(prev => [...prev, { role: 'model', text: fallbackMsg }]); setIsLoading(false); return;
             }
+            const { GoogleGenAI } = await import("@google/genai");
             const ai = new GoogleGenAI({ apiKey });
             const systemInstruction = `You are "CHANGE Sahayak", the AI assistant for CHANGE Foundation. Respond in ${language === 'hi' ? 'Hindi' : 'English'}. Be helpful, professional, and rural-friendly.`;
 

@@ -22,11 +22,11 @@ import imgProcess3 from '../assets/images/fermentation/IMG_20261105_205213.jpg';
 import imgProcess4 from '../assets/images/fermentation/IMG_20261105_205249.jpg';
 
 // Product Collection Visuals (R&D Concept Exploration)
-import imgGingerBug from '../assets/images/fermentation/ginger-bug-elixir.png';
-import imgKafal from '../assets/images/fermentation/kafal-elixir.png';
-import imgMalta from '../assets/images/fermentation/malta-sunshine.png';
-import imgPeachia from '../assets/images/fermentation/peachia.png';
-import imgVitisWild from '../assets/images/fermentation/vitis-wild.png';
+import imgGingerBug from '../assets/images/fermentation/ginger-bug-elixir.webp';
+import imgKafal from '../assets/images/fermentation/kafal-elixir.webp';
+import imgMalta from '../assets/images/fermentation/malta-sunshine.webp';
+import imgPeachia from '../assets/images/fermentation/peachia.webp';
+import imgVitisWild from '../assets/images/fermentation/vitis-wild.webp';
 
 const projects = [
     {
