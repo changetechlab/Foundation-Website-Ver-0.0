@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
 import {
     ArrowLeft,
+    ArrowRight,
     BookOpen,
     Download,
     ExternalLink,
@@ -12,18 +13,22 @@ import {
     Building2,
     FileText,
     Info,
-    MapPin
+    MapPin,
+    Share2,
+    Check
 } from 'lucide-react';
 import {
     getPublicationById,
     getAuthorById,
     getCollectionById,
+    PUBLICATION_STATUSES,
 } from '../data/publicationsData';
 import BookCover from '../components/publications/BookCover';
 import StatusBadge from '../components/publications/StatusBadge';
 
 const BookDetail = () => {
     const { collectionId, bookId } = useParams();
+    const [copiedLink, setCopiedLink] = useState(false);
     const book = getPublicationById(bookId);
     const collection = getCollectionById(book ? book.collectionId : collectionId);
     const author = book ? getAuthorById(book.authorId) : null;
@@ -64,6 +69,25 @@ const BookDetail = () => {
                 <meta property="og:description" content={book.description} />
                 <meta property="og:type" content="book" />
                 <meta property="og:url" content={canonicalUrl} />
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Book',
+                        name: book.title,
+                        isbn: book.isbn,
+                        inLanguage: book.language,
+                        bookFormat: 'https://schema.org/EBook',
+                        ...(book.publicationDate ? { datePublished: book.publicationDate } : {}),
+                        author: {
+                            '@type': 'Person',
+                            name: author?.name || 'Ved Kishor Rayal',
+                        },
+                        publisher: {
+                            '@type': 'Organization',
+                            name: book.publisher,
+                        },
+                    })}
+                </script>
             </Helmet>
 
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -171,9 +195,15 @@ const BookDetail = () => {
                                     <div className="flex items-start space-x-2.5">
                                         <Hash className="w-4 h-4 text-primary-600 mt-0.5 shrink-0" />
                                         <div>
-                                            <dt className="text-xs text-gray-500">Allocated ISBN</dt>
+                                            <dt className="text-xs text-gray-500">
+                                                {book.status === PUBLICATION_STATUSES.ISBN_APPLIED
+                                                    ? 'ISBN (Applied)'
+                                                    : book.status === PUBLICATION_STATUSES.ISBN_ALLOTTED
+                                                      ? 'ISBN Allotted'
+                                                      : 'ISBN'}
+                                            </dt>
                                             <dd className="font-mono font-semibold text-gray-900">
-                                                {book.isbn || 'Pending Allocation'}
+                                                {book.isbn || 'Pending Application'}
                                             </dd>
                                         </div>
                                     </div>
@@ -200,7 +230,7 @@ const BookDetail = () => {
                                             <dd className="font-semibold text-gray-900">
                                                 {book.publisher}
                                                 <span className="block text-xs font-normal text-gray-500">
-                                                    Public Brand: {book.publicBrand} · Digital: {book.digitalPublishing}
+                                                    Public Brand: {book.publicBrand} · Digital Production: {book.digitalPublishing}
                                                 </span>
                                             </dd>
                                         </div>
@@ -210,18 +240,29 @@ const BookDetail = () => {
 
                             {/* Conditional Reading & Download Actions (only rendered when authorized URLs exist) */}
                             {(book.readingUrl || book.downloadUrl) ? (
-                                <div className="flex flex-wrap gap-3 pt-2">
+                                <div className="flex flex-wrap items-center gap-3 pt-2">
                                     {book.readingUrl && (
-                                        <a
-                                            href={book.readingUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center px-6 py-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm transition-colors shadow-xs"
-                                        >
-                                            <BookOpen className="w-4 h-4 mr-2" />
-                                            Read Online
-                                            <ExternalLink className="w-4 h-4 ml-2" />
-                                        </a>
+                                        book.readingUrl.startsWith('/') ? (
+                                            <Link
+                                                to={book.readingUrl}
+                                                className="inline-flex items-center px-6 py-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm transition-colors shadow-xs"
+                                            >
+                                                <BookOpen className="w-4 h-4 mr-2" />
+                                                Read Online / ऑनलाइन पढ़ें
+                                                <ArrowRight className="w-4 h-4 ml-2" />
+                                            </Link>
+                                        ) : (
+                                            <a
+                                                href={book.readingUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center px-6 py-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm transition-colors shadow-xs"
+                                            >
+                                                <BookOpen className="w-4 h-4 mr-2" />
+                                                Read Online / ऑनलाइन पढ़ें
+                                                <ExternalLink className="w-4 h-4 ml-2" />
+                                            </a>
+                                        )
                                     )}
                                     {book.downloadUrl && (
                                         <a
@@ -234,6 +275,43 @@ const BookDetail = () => {
                                             Download PDF
                                         </a>
                                     )}
+                                    <button
+                                        type="button"
+                                        onClick={async () => {
+                                            const url = window.location.href;
+                                            try {
+                                                if (navigator.share) {
+                                                    await navigator.share({
+                                                        title: `${book.title} | CHANGE Digital Publications`,
+                                                        url,
+                                                    });
+                                                    return;
+                                                }
+                                            } catch {
+                                                // fallback to clipboard
+                                            }
+                                            try {
+                                                await navigator.clipboard.writeText(url);
+                                                setCopiedLink(true);
+                                                setTimeout(() => setCopiedLink(false), 2000);
+                                            } catch {
+                                                // ignore
+                                            }
+                                        }}
+                                        className="inline-flex items-center px-4 py-3 rounded-xl border border-stone-300 hover:bg-stone-100 text-gray-700 font-medium text-sm transition-colors cursor-pointer"
+                                    >
+                                        {copiedLink ? (
+                                            <>
+                                                <Check className="w-4 h-4 mr-1.5 text-primary-600" />
+                                                Link Copied
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Share2 className="w-4 h-4 mr-1.5" />
+                                                Share
+                                            </>
+                                        )}
+                                    </button>
                                 </div>
                             ) : (
                                 <div className="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex items-start space-x-3 text-sm text-sky-900">

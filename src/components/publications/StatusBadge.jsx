@@ -8,6 +8,8 @@ const STATUS_STYLES = {
         'bg-amber-50 text-amber-800 border-amber-200',
     [PUBLICATION_STATUSES.ISBN_APPLIED]:
         'bg-sky-50 text-sky-800 border-sky-200',
+    [PUBLICATION_STATUSES.ISBN_ALLOTTED]:
+        'bg-teal-50 text-teal-800 border-teal-200',
     [PUBLICATION_STATUSES.PUBLISHED]:
         'bg-primary-50 text-primary-800 border-primary-200',
     [PUBLICATION_STATUSES.PRINT_PLANNED]:

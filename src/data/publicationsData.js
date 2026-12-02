@@ -15,6 +15,7 @@ export const PUBLICATION_STATUSES = {
     IN_PREPARATION: 'In Preparation',
     UNDER_REVIEW: 'Under Review',
     ISBN_APPLIED: 'ISBN Applied',
+    ISBN_ALLOTTED: 'ISBN Allotted',
     PUBLISHED: 'Published',
     PRINT_PLANNED: 'Print Edition Planned',
 };
@@ -100,11 +101,11 @@ export const publications = [
         publisher: publishingMetadata.publisher,
         publicBrand: publishingMetadata.publicBrand,
         digitalPublishing: publishingMetadata.digitalPublishing,
-        publicationDate: null,
+        publicationDate: '30 November 2026',
         format: 'Digital Edition',
-        readingUrl: null,
+        readingUrl: '/publications/ved-uvach/ved-uvach-bhag-1/read',
         downloadUrl: null,
-        status: PUBLICATION_STATUSES.ISBN_APPLIED,
+        status: PUBLICATION_STATUSES.ISBN_ALLOTTED,
     },
     {
         id: 'ved-uvach-bhag-2',
