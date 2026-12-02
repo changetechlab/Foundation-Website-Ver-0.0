@@ -1,0 +1,295 @@
+@font-face {
+    font-family: "NSD";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url("../assets/reader/ved-uvach-bhag-1/fonts/NSD-Regular.woff2") format("woff2");
+}
+@font-face {
+    font-family: "NSD";
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url("../assets/reader/ved-uvach-bhag-1/fonts/NSD-Bold.woff2") format("woff2");
+}
+@font-face {
+    font-family: "NSL";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url("../assets/reader/ved-uvach-bhag-1/fonts/NSL-Regular.woff2") format("woff2");
+}
+@font-face {
+    font-family: "NSL";
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url("../assets/reader/ved-uvach-bhag-1/fonts/NSL-Bold.woff2") format("woff2");
+}
+@font-face {
+    font-family: "ORN";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url("../assets/reader/ved-uvach-bhag-1/fonts/ORN.woff2") format("woff2");
+}
+
+.ved-reader-root {
+    --r-bg: #fbf8f0;
+    --r-fg: #1d1b16;
+    --r-muted: #6b6455;
+    --r-accent: #164a33;
+    --r-gold: #a9892f;
+    --r-card: #faf7ee;
+    --r-line: #d8cfb8;
+    --r-link: #8a3b12;
+}
+
+.ved-reader-root[data-theme="sepia"] {
+    --r-bg: #f3e8cf;
+    --r-fg: #3b2f1c;
+    --r-muted: #7a6a4c;
+    --r-accent: #4a3a14;
+    --r-gold: #8a6a1f;
+    --r-card: #ecdfc0;
+    --r-line: #cdbb8f;
+    --r-link: #7a2e10;
+}
+
+.ved-reader-root[data-theme="dark"] {
+    --r-bg: #15170f;
+    --r-fg: #e9e4d3;
+    --r-muted: #a7a18d;
+    --r-accent: #8fd0a8;
+    --r-gold: #d4b45a;
+    --r-card: #1d2016;
+    --r-line: #3a3d2e;
+    --r-link: #f0b27a;
+}
+
+.ved-reader-surface {
+    background-color: var(--r-bg);
+    color: var(--r-fg);
+    font-family: "NSD", "NSL", "ORN", Georgia, serif;
+}
+
+.ved-reader-content {
+    font-family: "NSD", "NSL", "ORN", Georgia, serif;
+    line-height: 1.85;
+    color: var(--r-fg);
+}
+
+.ved-reader-content p {
+    margin: 0 0 1.05em;
+    text-align: left;
+}
+
+.ved-reader-content h1,
+.ved-reader-content h2 {
+    color: var(--r-accent);
+    line-height: 1.35;
+}
+
+.ved-reader-content h2.ch {
+    font-size: 1.45em;
+    font-weight: 700;
+    margin: 0 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--r-line);
+}
+
+.ved-reader-content h2.fh {
+    font-size: 1.55em;
+    font-weight: 700;
+    text-align: center;
+    margin: 0.5rem 0 1.25rem;
+}
+
+.ved-reader-content .cover {
+    text-align: center;
+    margin: 0 auto 1rem;
+}
+
+.ved-reader-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+.ved-reader-content > img {
+    display: block;
+    width: min(100%, 26rem);
+    margin: 0 auto;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.ved-reader-content .titlepage {
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+.ved-reader-content .titlepage p {
+    text-align: center;
+    margin: 0 0 0.6rem;
+}
+
+.ved-reader-content h1.booktitle {
+    font-size: 2.6em;
+    font-weight: 700;
+    text-align: center;
+    margin: 0.4rem 0;
+}
+
+.ved-reader-content .booksub {
+    font-size: 1.2em;
+    color: var(--r-accent);
+}
+
+.ved-reader-content .invoc,
+.ved-reader-content .role {
+    color: var(--r-muted);
+}
+
+.ved-reader-content .orn {
+    text-align: center;
+    color: var(--r-gold);
+    letter-spacing: 0.35em;
+}
+
+.ved-reader-content .authorname {
+    font-size: 1.4em;
+    font-weight: 700;
+}
+
+.ved-reader-content .nick {
+    color: var(--r-link);
+}
+
+.ved-reader-content .tl {
+    font-size: 0.92em;
+}
+
+.ved-reader-content .box,
+.ved-reader-content .partbox {
+    background: var(--r-card);
+    border: 1px solid var(--r-line);
+    border-radius: 0.5rem;
+    padding: 1.1rem 1.25rem 0.5rem;
+}
+
+.ved-reader-content .box {
+    border-left: 4px solid var(--r-accent);
+}
+
+.ved-reader-content .partbox {
+    text-align: center;
+    margin: 0 0 1.6rem;
+}
+
+.ved-reader-content .partbox p {
+    text-align: center;
+}
+
+.ved-reader-content .pl {
+    font-size: 1.35em;
+    font-weight: 700;
+    color: var(--r-accent);
+}
+
+.ved-reader-content .ps {
+    color: var(--r-link);
+}
+
+.ved-reader-content .pn {
+    color: var(--r-muted);
+    font-size: 0.85em;
+}
+
+.ved-reader-content .photo {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.ved-reader-content .photo img {
+    display: inline-block;
+    width: 8rem;
+    height: auto;
+    border: 3px solid var(--r-gold);
+    border-radius: 0.35rem;
+}
+
+.ved-reader-content .rtitle {
+    text-align: center;
+    font-weight: 700;
+    color: var(--r-accent);
+}
+
+.ved-reader-content .rby {
+    text-align: center;
+    color: var(--r-muted);
+}
+
+.ved-reader-content .verse {
+    text-align: center;
+    color: var(--r-muted);
+}
+
+.ved-reader-content .sign {
+    text-align: right;
+}
+
+.ved-reader-content .aname {
+    font-size: 1.25em;
+    font-weight: 700;
+}
+
+.ved-reader-content table.imp {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ved-reader-content table.imp th,
+.ved-reader-content table.imp td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.55rem 0.6rem 0.55rem 0;
+    border-bottom: 1px solid var(--r-line);
+}
+
+.ved-reader-content table.imp th {
+    color: var(--r-accent);
+    width: 34%;
+}
+
+.ved-reader-content .endq {
+    text-align: center;
+    color: var(--r-accent);
+    font-weight: 700;
+    margin-top: 2rem;
+}
+
+.ved-reader-content .endqby {
+    text-align: center;
+    color: var(--r-muted);
+}
+
+.ved-reader-content ol.toc {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ved-reader-content ol.toc li {
+    border-bottom: 1px dotted var(--r-line);
+    padding: 0.45rem 0;
+}
+
+.ved-reader-content ol.toc a {
+    text-decoration: none;
+    color: var(--r-fg);
+    display: block;
+}
+
+.ved-reader-content ol.toc a:hover {
+    color: var(--r-accent);
+}
