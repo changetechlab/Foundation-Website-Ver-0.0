@@ -84,6 +84,17 @@
     text-align: left;
 }
 
+.ved-reader-content .l {
+    margin: 0;
+    padding-left: 1.6em;
+    text-indent: -1.6em;
+    line-height: 1.95;
+}
+
+.ved-reader-content .poem {
+    margin: 0 0 1.4rem;
+}
+
 .ved-reader-content h1,
 .ved-reader-content h2 {
     color: var(--r-accent);

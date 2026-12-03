@@ -117,7 +117,7 @@ export const publications = [
         description:
             'Part 2 gathers original Garhwali poems celebrating mountain landscapes, rural resilience, mother-tongue expression, and cultural memory.',
         coverImage: imgVedUvachBhag2,
-        language: 'Garhwali',
+        language: 'Garhwali / Hindi',
         category: 'Poetry & Literature',
         sectionTags: ['books', 'poetry'],
         isbn: '978-81-183986-1-5',
@@ -126,7 +126,7 @@ export const publications = [
         digitalPublishing: publishingMetadata.digitalPublishing,
         publicationDate: null,
         format: 'Digital Edition',
-        readingUrl: null,
+        readingUrl: '/publications/ved-uvach/ved-uvach-bhag-2/read',
         downloadUrl: null,
         status: PUBLICATION_STATUSES.ISBN_APPLIED,
     },
